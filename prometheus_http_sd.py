@@ -11,7 +11,7 @@ NETWORK = os.getenv('NETWORK', '192.168.20.0/24')
 PORTS   = os.getenv('PORTS', '8080, 9100, 9182')
 PORTS = list(map(int, re.findall(r'(\d+)', PORTS)))
 ENDPOINT = os.getenv('SD_ENDPOINT', '/metrics')
-TIMEOUT = int(os.getenv('TIMEOUT', 0.5))
+TIMEOUT = float(os.getenv('TIMEOUT', 0.5))  # seconds, may be fractional
 SCAN_INTERVAL = int(os.getenv('SCAN_INTERVAL', 300)) # Seconds between rescans
 
 CONCURRENCY = 100  # max concurrent requests
@@ -74,7 +74,7 @@ async def scan_network():
 
     async with lock:
         global discovered_targets
-        discovered_targets.update(results)
+        discovered_targets = results  # replace, so dead targets are dropped
 
     print(f"[*] Scan complete. Found {len(results)} /metrics endpoints.")
 

@@ -10,13 +10,11 @@ Scans an IPv4 network for Prometheus exporters and serves what it finds in
 | `NETWORK` | `192.168.20.0/24` | CIDR to scan |
 | `PORTS` | `8080, 9100, 9182` | Ports to try on each host |
 | `SD_ENDPOINT` | `/metrics` | Path to request |
-| `TIMEOUT` | see below | Per-request timeout, whole seconds |
+| `TIMEOUT` | `0.5` | Per-request timeout in seconds, may be fractional |
 | `SCAN_INTERVAL` | `300` | Seconds between scans |
 
-Always set `TIMEOUT` (for example `1`). The code's default of `0.5` is truncated
-to `0`, which aiohttp treats as no timeout. Fractional values are rejected at startup.
-
-Targets are kept until the process restarts, even if they stop responding.
+Each scan replaces the target list, so a target that doesn't answer is dropped
+until a later scan finds it again.
 
 ## Prometheus
 
